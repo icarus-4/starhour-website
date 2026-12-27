@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Starhour: Birth Chart, Tarot and Kundli for iPhone and iPad</title>
+<meta name="description" content="Your birth chart set in stones, a tarot deck you can check, your numbers added up, and today’s good hours on a dial. Worked out on your iPhone, with every step on show.">
+<link rel="canonical" href="https://starhour.theivies.in/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#04222A">
+<!-- When the app is live, add: <meta name="apple-itunes-app" content="app-id=THE-APP-NUMBER"> -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://starhour.theivies.in/">
+<meta property="og:site_name" content="Starhour">
+<meta property="og:title" content="Starhour: the sky, worked out">
+<meta property="og:description" content="Birth chart, tarot, kundli and numerology for iPhone and iPad. Worked out on your device, with every step on show.">
+<meta property="og:image" content="https://starhour.theivies.in/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A peacock blue enamel dial with the Moon at its center: The sky, worked out">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/anek.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/dial.js" defer></script>
+<script src="/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the app</a>
+
+<header class="hero" id="top">
+  <div class="face" aria-hidden="true">
+    <picture class="plate">
+      <source media="(max-aspect-ratio: 1/1)" srcset="/plates/hero-t.webp" width="1200" height="2704">
+      <img src="/plates/hero-w.webp" alt="" width="2400" height="1350" fetchpriority="high">
+    </picture>
+    <canvas id="light"></canvas>
+    <img class="moon" src="/art/moon.webp" alt="" width="393" height="393">
+    <img class="bead" id="bead" src="/art/bead.webp" alt="" width="94" height="94">
+  </div>
+  <div class="veil" aria-hidden="true"></div>
+  <div class="say">
+    <p class="small">Starhour</p>
+    <h1>The sky,<br>worked out</h1>
+    <p>Birth chart, tarot, kundli and numerology for iPhone and iPad. Worked out on your device, with every step on show.</p>
+    <p class="get">Coming soon to the App Store</p>
+    <p class="now" id="now" hidden></p>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="on right" data-metal="steel" aria-labelledby="h-chart">
+  <div class="lie">
+    <picture class="plate"><source media="(max-aspect-ratio: 1/1)" srcset="/plates/chart-t.webp" width="1200" height="2400"><img src="/plates/chart-w.webp" alt="" width="2400" height="1350" loading="lazy"></picture>
+    <figure class="phone"><img src="/screens/chart.webp" width="780" height="1695" loading="lazy" alt="Starhour on an iPhone: a round birth chart with twelve gems for the planets, and the words Rising, Virgo"></figure>
+  </div>
+  <div class="say">
+    <p class="small">Birth chart</p>
+    <h2 id="h-chart">Your sky,<br>set in stones</h2>
+    <p>Every planet is a gem, standing where it stood the minute you were born. Touch one, and read what people have seen in it for centuries.</p>
+  </div>
+</section>
+
+<section class="on left" data-metal="wine" aria-labelledby="h-tarot">
+  <div class="lie">
+    <picture class="plate"><source media="(max-aspect-ratio: 1/1)" srcset="/plates/tarot-t.webp" width="1200" height="2400"><img src="/plates/tarot-w.webp" alt="" width="2400" height="1350" loading="lazy"></picture>
+    <figure class="phone"><img src="/screens/tarot.webp" width="780" height="1695" loading="lazy" alt="Three black lacquer tarot cards on red felt, with the words Now, The Empress"></figure>
+  </div>
+  <div class="say">
+    <p class="small">Tarot</p>
+    <h2 id="h-tarot">A deck<br>you can check</h2>
+    <p>All 78 cards are shuffled and sealed before you touch one. Open the seal afterwards, and see for yourself that nothing moved.</p>
+  </div>
+</section>
+
+<section class="on right" data-metal="copper" aria-labelledby="h-numbers">
+  <div class="lie">
+    <picture class="plate"><source media="(max-aspect-ratio: 1/1)" srcset="/plates/numbers-t.webp" width="1200" height="2400"><img src="/plates/numbers-w.webp" alt="" width="2400" height="1350" loading="lazy"></picture>
+    <figure class="phone"><img src="/screens/numbers.webp" width="780" height="1695" loading="lazy" alt="A blue enamel nine in the middle of a copper dial, with the words Your life number, Nine"></figure>
+  </div>
+  <div class="say">
+    <p class="small">Numerology</p>
+    <h2 id="h-numbers">Your numbers,<br>added up</h2>
+    <p id="ask">Try yours here. It’s added up in this page, and it goes nowhere.</p>
+    <form class="sum" id="sum" hidden>
+      <label for="born">Your birthday</label>
+      <input type="date" id="born" name="born" min="1900-01-01" max="2100-12-31">
+      <output id="answer" for="born" aria-live="polite"></output>
+    </form>
+  </div>
+</section>
+
+<section class="on left" data-metal="bright" aria-labelledby="h-two">
+  <div class="lie">
+    <picture class="plate"><source media="(max-aspect-ratio: 1/1)" srcset="/plates/together-t.webp" width="1200" height="2400"><img src="/plates/together-w.webp" alt="" width="2400" height="1350" loading="lazy"></picture>
+    <figure class="phone"><img src="/screens/together.webp" width="780" height="1695" loading="lazy" alt="A blue and a red glass disc laid over each other, with the words A warm match, 28½ of 36"></figure>
+  </div>
+  <div class="say">
+    <p class="small">Compatibility</p>
+    <h2 id="h-two">Two people,<br>one score</h2>
+    <p>Lay two birthdays over each other and see how they match, out of 36, the way Indian families have done for generations.</p>
+  </div>
+</section>
+
+<section class="on right" data-metal="blue" aria-labelledby="h-working">
+  <div class="lie">
+    <picture class="plate"><source media="(max-aspect-ratio: 1/1)" srcset="/plates/working-t.webp" width="1200" height="2400"><img src="/plates/working-w.webp" alt="" width="2400" height="1350" loading="lazy"></picture>
+    <figure class="phone"><img src="/screens/working.webp" width="780" height="1695" loading="lazy" alt="A pearl set in polished steel, above the words How we got there: at 9:15 am in London, 27 degrees of Virgo was coming up in the east"></figure>
+  </div>
+  <div class="say">
+    <p class="small">Show the working</p>
+    <h2 id="h-working">See how<br>we got there</h2>
+    <p>One tap opens the measurement, the sum or the rule behind a reading. And every one says what it is: measured, counted, or drawn by chance.</p>
+  </div>
+</section>
+
+<section class="on left" data-metal="green" aria-labelledby="h-kundli">
+  <div class="lie">
+    <picture class="plate"><source media="(max-aspect-ratio: 1/1)" srcset="/plates/kundli-t.webp" width="1200" height="2400"><img src="/plates/kundli-w.webp" alt="" width="2400" height="1350" loading="lazy"></picture>
+    <figure class="phone"><img src="/screens/kundli.webp" width="780" height="1695" loading="lazy" alt="A square kundli in brushed steel with nine gems, and the words Rising, Cancer"></figure>
+  </div>
+  <div class="say">
+    <p class="small">Kundli</p>
+    <h2 id="h-kundli">Two traditions,<br>one sky</h2>
+    <p>The round Western chart and the square Indian one, both complete, both free. Where you were born decides which one greets you, and you can change it any time.</p>
+  </div>
+</section>
+
+<section class="on right" data-metal="night" aria-labelledby="h-pro">
+  <div class="lie">
+    <picture class="plate"><source media="(max-aspect-ratio: 1/1)" srcset="/plates/chapters-t.webp" width="1200" height="2400"><img src="/plates/chapters-w.webp" alt="" width="2400" height="1350" loading="lazy"></picture>
+    <figure class="phone"><img src="/screens/chapters.webp" width="780" height="1695" loading="lazy" alt="Life chapters: an arc of colored enamels, one for each stretch of a life, with Jupiter, 2016 to 2032, marked Now"></figure>
+  </div>
+  <div class="say">
+    <p class="small">Starhour Pro</p>
+    <h2 id="h-pro">Pay once,<br>go deeper</h2>
+    <p>Everything above is free, for good. Pro adds:</p>
+    <ul>
+      <li>Life chapters and the year ahead</li>
+      <li>Matching in full, part by part</li>
+      <li>Every way to lay the cards, and the I Ching</li>
+      <li>A journal, widgets and finer charts</li>
+      <li>Charts for everyone you love</li>
+      <li>Your own book to print</li>
+    </ul>
+    <p class="price">$24.99 in the US, once. It’s yours and your family’s, with no subscription.</p>
+  </div>
+</section>
+
+<section class="quiet" aria-labelledby="h-quiet">
+  <h2 id="h-quiet">It works in Airplane&nbsp;Mode</h2>
+  <p>The sky, the towns and all the words are inside the app. There’s no account, no ads, no chatbot and nobody on the phone. We never see your birthday, your people or your notes.</p>
+  <dl>
+    <div><dt>1900 to 2100</dt><dd>Planet positions for every day, checked against NASA’s public tables</dd></div>
+    <div><dt>751,114</dt><dd>Towns to be born in, with the clock each one kept</dd></div>
+    <div><dt>78</dt><dd>Tarot cards, all drawn for Starhour</dd></div>
+  </dl>
+</section>
+
+</main>
+
+<footer class="end">
+  <div class="say">
+    <p class="big">The light<br>is the hand</p>
+    <p class="get">Coming soon to the App Store</p>
+    <nav aria-label="Help and privacy"><a href="/support/">Get help</a><a href="/privacy/">Privacy</a></nav>
+    <p class="fine">Where a planet stood is a fact. What people read into it is tradition: a beautiful one, and not a science. Starhour is for reflection and entertainment. NASA has nothing to do with it.</p>
+    <p class="fine">© 2026 Ivies</p>
+  </div>
+</footer>
+</body>
+</html>

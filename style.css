@@ -1,0 +1,153 @@
+/* Starhour. Every section is one piece of metal with a phone lying on it; the dial behind the phone shares its middle with the dial on the screen. */
+@font-face{font-family:Anek;src:url(/fonts/anek.woff) format("woff");font-weight:200 600;font-stretch:125%;font-display:swap}
+@property --turn{syntax:"<angle>";inherits:true;initial-value:0deg}
+:root{color-scheme:dark;--cream:#F1ECE3;--rose:#EDBE9B;--soft:#C9CBCB;--ink:#1B1A1C;--h:max(100svh,660px);--side:clamp(22px,6.2vw,120px);--w:calc(var(--h)*.8*.4603)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;background:#0C0D0F}
+body{margin:0;background:#0C0D0F;color:var(--cream);font:400 19px/1.5 Anek,system-ui,sans-serif;font-stretch:125%;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,p,ul,dl,dd,figure{margin:0;padding:0}
+h1,h2,.big{font-weight:250;letter-spacing:-.032em;line-height:1.06;text-wrap:balance}
+a{color:var(--rose);text-decoration-thickness:1px;text-underline-offset:.22em}
+a:hover{color:#FFE3CC}
+:focus-visible{outline:2px solid #F6D9BE;outline-offset:4px;border-radius:8px}
+.skip{position:absolute;left:16px;top:-80px;z-index:9;padding:12px 18px;background:#F3E6D8;color:var(--ink);border-radius:24px}
+.skip:focus{top:16px}
+.small{color:var(--rose);font-weight:460;font-size:clamp(18px,1.55vw,24px);line-height:1.3}
+.say{position:relative;z-index:2}
+.say>p{text-wrap:pretty}
+
+/* The metal */
+.plate{position:absolute;display:block;pointer-events:none}
+.plate img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* Hero: the dial sets itself to the visitor's own clock */
+.hero{position:relative;height:var(--h);overflow:hidden;background:#04222A;--fx:72%;--fy:50%;--r:min(calc(var(--h)*.43),30vw)}
+/* the finished picture lies exactly where the live dial will be, so nothing jumps when it takes over */
+.hero .plate{left:var(--fx);top:var(--fy);height:calc(var(--r)/.43);aspect-ratio:16/9;transform:translate(-72%,-50%)}
+@media (min-aspect-ratio:16/9){.hero .plate{-webkit-mask-image:radial-gradient(circle calc(var(--r)*1.18) at 72% 50%,#000 93%,transparent),linear-gradient(90deg,transparent,#000 22%,#000 88%,transparent);mask-image:radial-gradient(circle calc(var(--r)*1.18) at 72% 50%,#000 93%,transparent),linear-gradient(90deg,transparent,#000 22%,#000 88%,transparent)}}
+@media (max-aspect-ratio:1433/1000) and (min-aspect-ratio:1001/1000){.hero .plate{-webkit-mask-image:radial-gradient(circle calc(var(--r)*1.18) at 72% 50%,#000 93%,transparent),linear-gradient(transparent,#000 20%,#000 80%,transparent);mask-image:radial-gradient(circle calc(var(--r)*1.18) at 72% 50%,#000 93%,transparent),linear-gradient(transparent,#000 20%,#000 80%,transparent)}}
+#light{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}
+.moon,.bead{position:absolute;left:var(--fx);top:var(--fy);width:calc(var(--r)*.762);height:auto;transform:translate(-50%,-50%);pointer-events:none}
+.bead{width:calc(var(--r)*.18);transform:translate(-50%,-50%) rotate(var(--turn)) translateY(calc(var(--r)*-.962)) rotate(calc(var(--turn)*-1))}
+.veil{position:absolute;inset:0;background:linear-gradient(90deg,rgb(2 20 26/.62),rgb(2 20 26/.30) 34%,rgb(2 20 26/0) 52%)}
+.hero .say{position:absolute;left:var(--side);top:50%;transform:translateY(-50%);width:min(calc(72vw - var(--r) - var(--side) - 30px),640px)}
+.hero h1{font-size:clamp(44px,min(5.7vw,calc((72vw - var(--r)*1.08 - var(--side) - 44px)/6.05)),116px);margin:14px 0 26px -.04em}
+.hero h1,.on h2{white-space:nowrap}
+.hero .say>p:not(.small){color:#DCE6E6;max-width:27em}
+.hero .moon,.hero .bead{opacity:0;transition:opacity .5s}.hero.live .moon,.hero.live .bead{opacity:1}
+.get{display:inline-flex;align-items:center;min-height:56px;margin-top:32px!important;padding:3px clamp(22px,2.2vw,30px) 0;white-space:nowrap;border-radius:30px;background:#F3E6D8;color:var(--ink)!important;font-weight:470;font-size:clamp(15px,1.5vw,18px);text-decoration:none;box-shadow:inset 0 1px 0 rgb(255 255 255/.8),0 14px 34px rgb(0 0 0/.34)}
+a.get:hover{background:#FBF1E6}
+.now{margin-top:26px!important;font-size:17px;color:#B9CCCD!important}
+
+/* One screen on one piece of metal */
+.on{position:relative;height:var(--h);overflow:hidden;isolation:isolate;background:var(--metal)}
+.on.right{--fx:70%;--mx:-70%}.on.left{--fx:30%;--mx:-30%}
+.on .lie{position:absolute;left:var(--fx);top:41%;width:var(--w);transform:translate(-50%,-35.4%)}
+.on .plate{left:50%;top:35.4%;width:max(100vw,calc(var(--h)*1.7778));transform:translate(var(--mx),-41%)}
+/* the metal is calmer where the words are */
+.on::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,var(--calm),transparent 56%)}
+.on.left::after{background:linear-gradient(270deg,var(--calm),transparent 56%)}
+.on .lie{z-index:0}.on .phone{z-index:2}
+.on .say{position:absolute;top:50%;transform:translateY(-50%);width:min(34vw,570px)}
+.on.right .say{left:var(--side)}.on.left .say{right:var(--side)}
+.on h2{font-size:clamp(40px,4.6vw,88px);margin:12px 0 24px -.04em}
+.on .say>p:not(.small){max-width:26em;color:#E7E3DC}
+.phone{position:relative;border-radius:calc(var(--w)*.154);padding:calc(var(--w)*.0127);background:#0A0A0B;box-shadow:0 calc(var(--w)*.018) calc(var(--w)*.05) rgb(0 0 0/.5),0 calc(var(--w)*.09) calc(var(--w)*.22) rgb(0 0 0/.6)}
+.phone::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:max(1px,calc(var(--w)*.0044));background:linear-gradient(135deg,#54565A,#E9E5DE 30%,#6B6D70 52%,#2B2C2F);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.phone::after{content:"";position:absolute;left:50%;top:calc(var(--w)*.0446);width:calc(var(--w)*.282);height:calc(var(--w)*.083);margin-left:calc(var(--w)*-.141);border-radius:99px;background:#000}
+.phone img{display:block;width:100%;height:auto;border-radius:calc(var(--w)*.141)}
+[data-metal=steel]{--metal:#2B2D33;--calm:rgb(30 32 37/.72)}[data-metal=wine]{--metal:#3A0205;--calm:rgb(34 1 3/.6)}[data-metal=copper]{--metal:#7A483D;--calm:rgb(72 36 27/.9)}[data-metal=bright]{--metal:#5A5C63;--calm:rgb(42 44 50/.82)}[data-metal=blue]{--metal:#0C2A86;--calm:rgb(6 18 66/.9)}[data-metal=green]{--metal:#0B3D1E;--calm:rgb(3 32 14/.78)}[data-metal=night]{--metal:#15171A;--calm:rgb(14 15 18/.7)}
+[data-metal=copper] .small,[data-metal=blue] .small{color:#FFDCC4}
+/* the same light as in the app: it turns round the dial while the page passes */
+.on .lie::before{content:"";position:absolute;z-index:0;left:50%;top:35.4%;width:240vmax;height:240vmax;transform:translate(-50%,-50%);pointer-events:none;mix-blend-mode:soft-light;background:conic-gradient(from var(--turn),rgb(255 255 255/0) 0deg,rgb(255 255 255/.62) 26deg,rgb(255 255 255/0) 58deg,rgb(0 0 0/.16) 150deg,rgb(255 255 255/0) 206deg,rgb(255 255 255/.22) 232deg,rgb(255 255 255/0) 262deg)}
+.on .phone{z-index:1}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.on{animation:turn linear both;animation-timeline:view()}@keyframes turn{from{--turn:-120deg}to{--turn:10deg}}}}
+.on{--turn:-55deg}
+
+/* The sum you can try */
+.sum{margin-top:26px}
+.sum label{display:block;font-size:17px;color:#F6DCCB}
+.sum input{appearance:none;-webkit-appearance:none;margin-top:8px;min-height:56px;min-width:min(100%,290px);padding:4px 22px 0;border:0;border-radius:28px;background:#F3E6D8;color:var(--ink);font:inherit;font-weight:460;color-scheme:light;box-shadow:inset 0 1px 0 rgb(255 255 255/.8),0 12px 30px rgb(0 0 0/.3)}
+.sum output{display:block;margin-top:24px;min-height:176px}
+.sum output b{display:block;font-weight:250;font-size:clamp(44px,4.4vw,76px);line-height:1.1;letter-spacing:-.032em;margin-bottom:8px}
+.sum output span{display:block;color:#F6DCCB}
+.sum output span+span{margin-top:8px;color:var(--cream)}
+
+.on ul{list-style:none;margin-top:14px;display:grid;gap:7px}
+.on li{padding-left:24px;position:relative}
+.on li::before{content:"";position:absolute;left:0;top:.58em;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#FFF1DC,#D9A25E 46%,#6A3F1C)}
+.on .price{margin-top:22px;color:var(--rose)!important}
+
+/* The quiet part */
+.quiet{padding:clamp(90px,15vh,190px) var(--side);background:#0C0D0F}
+.quiet h2{font-size:clamp(40px,5.6vw,100px);max-width:13em}
+.quiet>p{max-width:35em;margin-top:28px;color:var(--soft)}
+.quiet dl{display:grid;grid-template-columns:repeat(3,1fr);gap:40px clamp(28px,5vw,90px);margin-top:clamp(56px,9vh,110px)}
+.quiet dt{font-weight:250;font-size:clamp(34px,3.7vw,64px);line-height:1.15;letter-spacing:-.03em}
+.quiet dd{margin-top:8px;color:var(--soft);max-width:19em}
+
+.end{position:relative;min-height:min(var(--h),900px);display:grid;align-items:end;overflow:hidden;background:#04222A url(/plates/end-w.webp) 50% 0/cover no-repeat;padding:min(50vh,470px) var(--side) 40px;text-align:center}
+.end .say{max-width:640px;margin:0 auto}
+.end .big{font-size:clamp(44px,6vw,104px)}
+.end nav{display:flex;justify-content:center;gap:34px;margin:44px 0 26px}
+.end nav a{color:var(--cream);text-decoration:none;padding:10px 0}
+.end nav a:hover{color:var(--rose)}
+.fine{font-size:15px;line-height:1.5;color:#A9BCBD}.fine+.fine{margin-top:14px}
+
+/* Portrait screens: words first, then the phone, with the ring rising between them */
+@media (max-aspect-ratio:1/1){
+  :root{--w:min(73vw,480px);--fs:clamp(48px,14.6vw,116px)}
+  body{font-size:clamp(18px,2.5vw,22px)}
+  .hero{height:auto;min-height:100svh;display:flex;flex-direction:column;--fx:50%;--r:min(41vw,24.5svh)}
+  .hero .face{position:absolute;inset:0;--fy:calc(90px + var(--fs)*2.12 + var(--r))}
+  .hero .say{position:relative;left:auto;top:auto;transform:none;width:auto;padding:max(36px,env(safe-area-inset-top)) 22px 0;text-align:center;display:flex;flex-direction:column;align-items:center;flex:1}
+  .hero h1{font-size:var(--fs);margin:8px 0 0}
+  .hero .say>p:not(.small){font-size:clamp(17px,2.4vw,21px);line-height:1.45;max-width:23em}
+  .hero h1+p{margin-top:calc(var(--r)*2 + 44px)}
+  /* the still dial lies exactly where the live one will */
+  .hero .plate{height:auto;aspect-ratio:auto;width:calc(var(--r)*2.62);transform:translate(-50%,-45%)}
+  .hero .plate img{height:auto}
+  .veil{background:linear-gradient(180deg,rgb(2 20 26/.55),rgb(2 20 26/.10) 30%,rgb(2 20 26/0) 46%,rgb(2 20 26/.0) 60%,rgb(2 20 26/.72) 84%)}
+  .get{margin-top:20px!important;padding-inline:26px;font-size:17px;white-space:nowrap}.now{margin:14px 0 28px!important}
+  .on{height:auto;padding:76px 22px 0;text-align:center}
+  .on::after,.on.left::after{background:linear-gradient(180deg,var(--calm),transparent 50%)}
+  .on .say{position:relative;top:auto;left:auto!important;right:auto!important;transform:none;width:auto;display:flex;flex-direction:column;align-items:center}
+  .on{display:flex;flex-direction:column-reverse}
+  .on h2{font-size:clamp(38px,11.4vw,92px);margin:6px 0 16px}
+  .on .say>p:not(.small){max-width:23em}
+  .on .lie{position:relative;left:auto;top:auto;transform:none;margin:74px auto -58px}
+  .on .plate{width:max(100vw,calc(var(--w)*2.46));transform:translate(-50%,-56%);-webkit-mask:linear-gradient(transparent,#000 26%);mask:linear-gradient(transparent,#000 26%)}
+  .on ul{text-align:left}
+  .sum{width:100%}.sum output{min-height:190px}
+  .quiet dl{grid-template-columns:1fr;gap:34px}
+  .end{background-image:url(/plates/end-t.webp);padding-top:min(74vw,440px)}
+}
+/* Pages with more to read */
+.page{max-width:780px;margin:0 auto;padding:max(40px,7vh) 24px 60px}
+.page header{margin-bottom:44px}
+.page h1{font-size:clamp(42px,8vw,84px)}
+.page .trail{display:flex;gap:28px;margin-bottom:clamp(40px,8vh,84px)}
+.page .trail a{color:var(--rose);text-decoration:none;padding:10px 0}
+.page .date{margin-top:20px;color:var(--soft);font-size:17px}
+.page h2{font-size:clamp(27px,4vw,36px);font-weight:300;letter-spacing:-.02em;margin:46px 0 10px}
+.page p+p,.page ol,.page details p+p{margin-top:14px}
+.page strong{font-weight:540}
+.page ol{padding-left:1.3em;display:grid;gap:8px}
+.page .box{padding:26px 28px;border-radius:26px;background:linear-gradient(165deg,#0B4550,#052B34);box-shadow:inset 0 0 0 1px rgb(237 190 155/.36)}
+.page .box h2{margin-top:0}
+.page details{border-top:1px solid rgb(241 236 227/.16)}
+.page details:last-of-type{border-bottom:1px solid rgb(241 236 227/.16)}
+.page summary{cursor:pointer;list-style:none;padding:20px 44px 18px 0;position:relative;font-weight:440}
+.page summary::-webkit-details-marker{display:none}
+.page summary::after{content:"";position:absolute;right:8px;top:27px;width:10px;height:10px;border:solid var(--rose);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);transition:transform .25s}
+.page details[open] summary::after{transform:translateY(5px) rotate(225deg)}
+.page details>div{padding:0 0 24px;color:#DAD7D0}
+.page h2+details{margin-top:18px}
+.page .foot{margin-top:70px;color:var(--soft);font-size:15px}
+.lost{min-height:100svh;display:grid;place-items:end center;text-align:center;padding:40px 24px max(80px,20svh);background:#04222A url(/plates/end-w.webp) 50% 0/cover no-repeat}
+.lost h1{font-size:clamp(44px,8vw,104px)}.lost p{margin-top:18px}
+@media (max-aspect-ratio:1/1){.lost{background-image:url(/plates/end-t.webp)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (prefers-contrast:more){.on .say>p:not(.small),.quiet>p,.quiet dd,.fine{color:#fff}}
+@media print{.plate,.phone,#light,.moon,.bead,.veil{display:none}body,.on,.hero{background:#fff;color:#000;height:auto}}
+@media (min-aspect-ratio:642/1000) and (max-aspect-ratio:1/1){.hero .plate{-webkit-mask-image:radial-gradient(circle calc(var(--r)*1.18) at 50% 45%,#000 93%,transparent),linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:radial-gradient(circle calc(var(--r)*1.18) at 50% 45%,#000 93%,transparent),linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}}
